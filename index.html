@@ -1,0 +1,119 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>United Medicity Doctor Directory</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background: #075985;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .doctor {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .doctor h3 {
+            color: #075985;
+        }
+
+        .doctor p {
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>United Medicity Hospital</h1>
+        <p>Find Your Doctor</p>
+    </header>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Doctor ya specialization search karein..."
+        onkeyup="searchDoctor()"
+    >
+
+    <div id="doctorList">
+
+        <div class="doctor">
+            <h3>Dr. Om Prakash Tripathi</h3>
+            <p>Specialization: General Medicine</p>
+            <p>Experience: 11 Years</p>
+        </div>
+
+        <div class="doctor">
+            <h3>Dr. Krishan Kumar</h3>
+            <p>Specialization: General Physician</p>
+            <p>Experience: 7 Years</p>
+        </div>
+
+        <div class="doctor">
+            <h3>Dr. Rohit Kumar</h3>
+            <p>Specialization: Orthopaedics</p>
+            <p>Experience: 4 Years</p>
+        </div>
+
+    </div>
+
+    <script>
+        function searchDoctor() {
+
+            // Search box se user ka text lena
+            let input = document.getElementById("search");
+
+            // Search text ko lowercase karna
+            let filter = input.value.toLowerCase();
+
+            // Saare doctor cards select karna
+            let doctors = document.getElementsByClassName("doctor");
+
+            // Har doctor ko check karna
+            for (let i = 0; i < doctors.length; i++) {
+
+                let text = doctors[i].innerText.toLowerCase();
+
+                // Match hone par doctor dikhao
+                if (text.includes(filter)) {
+                    doctors[i].style.display = "block";
+                }
+
+                // Match nahi hone par hide karo
+                else {
+                    doctors[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
